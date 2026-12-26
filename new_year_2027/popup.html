@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+       /* =========================================
+   WORLD ACADEMY - NEW YEAR 2027 POPUP
+========================================= */
+
+.wa-ny27-overlay {
+    --wa-ny27-primary: #716027;
+    --wa-ny27-dark: #393113;
+    --wa-ny27-secondary: #92813d;
+    --wa-ny27-gold: #d6b65c;
+    --wa-ny27-light-gold: #f2e5b9;
+    --wa-ny27-cream: #fbf8ef;
+
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(13, 15, 19, 0.82);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+.wa-ny27-overlay.wa-ny27-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Main Modal */
+
+.wa-ny27-modal {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+
+    width: 100%;
+    max-width: 1000px;
+    max-height: 90vh;
+
+    overflow: hidden;
+
+    background: var(--wa-ny27-cream);
+
+    border: 2px solid var(--wa-ny27-light-gold);
+    border-radius: 18px;
+
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.5),
+        0 0 35px rgba(214, 182, 92, 0.15);
+
+    transform: translateY(25px) scale(0.97);
+
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.wa-ny27-active .wa-ny27-modal {
+    transform: translateY(0) scale(1);
+}
+
+/* Close Button */
+
+.wa-ny27-close {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+
+    z-index: 20;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+
+    background: var(--wa-ny27-dark);
+    color: #fff;
+
+    font-size: 27px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.wa-ny27-close:hover {
+    background: #a17a21;
+    transform: rotate(90deg);
+}
+
+/* =========================================
+   LEFT PANEL - BACKGROUND IMAGE
+========================================= */
+
+.wa-ny27-visual {
+    position: relative;
+
+    min-height: 540px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(20, 15, 5, 0.25),
+            rgba(20, 15, 5, 0.80)
+        ),
+        url("/images/new-year-2027.png");
+
+    background-size: cover;
+    background-position: 28% center;
+
+    color: #fff;
+}
+
+.wa-ny27-visual::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(57, 49, 19, 0.15),
+            rgba(57, 49, 19, 0.65)
+        );
+
+    pointer-events: none;
+}
+
+.wa-ny27-visual::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #8e6b20,
+        #f2e5b9,
+        #d6b65c,
+        #8e6b20
+    );
+}
+
+.wa-ny27-visual-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+
+    padding: 55px 35px 35px;
+
+    text-align: center;
+}
+
+.wa-ny27-top-label {
+    display: inline-block;
+
+    padding: 9px 17px;
+
+    border: 1px solid var(--wa-ny27-gold);
+    border-radius: 50px;
+
+    background: rgba(30, 24, 9, 0.7);
+
+    color: var(--wa-ny27-light-gold);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.wa-ny27-year-text {
+    margin-top: 55px;
+
+    color: #fff;
+
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-style: italic;
+}
+
+.wa-ny27-year-text strong {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #f2d47c;
+
+    font-family: Georgia, serif;
+    font-size: clamp(75px, 9vw, 112px);
+    font-weight: 700;
+    line-height: 1;
+
+    text-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+}
+
+.wa-ny27-visual-message {
+    margin-top: 28px;
+
+    color: #fff;
+
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.wa-ny27-visual-message span {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #f2d47c;
+    font-style: italic;
+}
+
+.wa-ny27-visual-description {
+    max-width: 340px;
+
+    margin: 25px auto 0;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.wa-ny27-visual-footer {
+    margin-top: 55px;
+
+    color: #f2e5b9;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.wa-ny27-visual-footer span {
+    padding: 0 5px;
+    color: var(--wa-ny27-gold);
+}
+
+/* =========================================
+   RIGHT PANEL - OFFER
+========================================= */
+
+.wa-ny27-offer {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 35px;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(214, 182, 92, 0.17),
+            transparent 45%
+        ),
+        var(--wa-ny27-cream);
+}
+
+.wa-ny27-offer-inner {
+    width: 100%;
+    max-width: 400px;
+
+    text-align: center;
+}
+
+.wa-ny27-offer-label {
+    display: inline-block;
+
+    padding: 9px 18px;
+
+    border-radius: 5px;
+
+    background: var(--wa-ny27-primary);
+    color: #fff;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+/* Discount */
+
+.wa-ny27-discount {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 20px 0 5px;
+
+    color: var(--wa-ny27-primary);
+}
+
+.wa-ny27-discount > strong {
+    font-size: clamp(110px, 13vw, 150px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -9px;
+}
+
+.wa-ny27-discount > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    margin-left: 8px;
+}
+
+.wa-ny27-discount > div span {
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 0.9;
+}
+
+.wa-ny27-discount > div small {
+    margin-top: 7px;
+
+    color: var(--wa-ny27-dark);
+
+    font-size: 28px;
+    font-weight: 900;
+}
+
+/* Divider */
+
+.wa-ny27-divider {
+    width: 75%;
+    height: 2px;
+
+    margin: 24px auto;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--wa-ny27-gold),
+        var(--wa-ny27-primary),
+        var(--wa-ny27-gold),
+        transparent
+    );
+}
+
+/* Programme Heading */
+
+.wa-ny27-offer h2 {
+    margin: 0;
+
+    color: var(--wa-ny27-dark);
+
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.35;
+}
+
+.wa-ny27-offer h2 span {
+    display: block;
+}
+
+.wa-ny27-offer-description {
+    max-width: 340px;
+
+    margin: 17px auto 22px;
+
+    color: #756b50;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Expiry */
+
+.wa-ny27-expiry {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    padding: 15px 10px;
+
+    border: 1px solid rgba(113, 96, 39, 0.2);
+    border-radius: 10px;
+
+    background: rgba(214, 182, 92, 0.13);
+}
+
+.wa-ny27-expiry-label {
+    color: var(--wa-ny27-secondary);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.wa-ny27-expiry strong {
+    color: var(--wa-ny27-dark);
+
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+/* CTA */
+
+.wa-ny27-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    width: 100%;
+
+    margin-top: 22px;
+    padding: 12px 8px;
+
+    border-radius: 50px;
+
+    background: linear-gradient(
+        110deg,
+        #514113,
+        #8e6b20,
+        #716027
+    );
+
+    color: #fff !important;
+
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+
+    text-decoration: none !important;
+
+    box-shadow: 0 8px 20px rgba(113, 96, 39, 0.2);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.wa-ny27-cta span {
+    font-size: 23px;
+    transition: transform 0.25s ease;
+}
+
+.wa-ny27-cta:hover {
+    color: #fff !important;
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 25px rgba(113, 96, 39, 0.3);
+}
+
+.wa-ny27-cta:hover span {
+    transform: translateX(5px);
+}
+
+.wa-ny27-bottom-text {
+    margin: 18px 0 0;
+
+    color: var(--wa-ny27-primary);
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .wa-ny27-overlay {
+        padding: 15px;
+    }
+
+    .wa-ny27-modal {
+        max-width: 600px;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .wa-ny27-visual {
+        min-height: 490px;
+        background-position: 28% center;
+    }
+
+    .wa-ny27-visual-content {
+        padding: 45px 18px 25px;
+    }
+
+    .wa-ny27-top-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .wa-ny27-year-text {
+        font-size: 22px;
+    }
+
+    .wa-ny27-year-text strong {
+        font-size: 75px;
+    }
+
+    .wa-ny27-visual-message {
+        font-size: 19px;
+    }
+
+    .wa-ny27-visual-description {
+        font-size: 12px;
+    }
+
+    .wa-ny27-offer {
+        padding: 20px 18px 30px;
+    }
+
+    .wa-ny27-discount > strong {
+        font-size: 105px;
+    }
+
+    .wa-ny27-discount > div span {
+        font-size: 45px;
+    }
+
+    .wa-ny27-discount > div small {
+        font-size: 22px;
+    }
+
+    .wa-ny27-offer h2 {
+        font-size: 19px;
+    }
+
+    .wa-ny27-expiry strong {
+        font-size: 16px;
+    }
+
+    .wa-ny27-cta {
+        font-size: 12px;
+        padding: 7px 0px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+
+    .wa-ny27-overlay {
+        padding: 12px;
+        overflow-y: auto;
+        align-items: center;
+    }
+
+    .wa-ny27-modal {
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        max-width: 390px;
+        max-height: 94vh;
+
+        overflow-y: auto;
+
+        border-radius: 14px;
+    }
+
+    .wa-ny27-close {
+        top: 9px;
+        right: 9px;
+
+        width: 33px;
+        height: 33px;
+
+        font-size: 23px;
+    }
+
+    .wa-ny27-visual {
+        min-height: 275px;
+        flex-shrink: 0;
+
+        background-position: 28% 45%;
+    }
+
+    .wa-ny27-visual-content {
+        padding: 30px 18px 20px;
+    }
+
+    .wa-ny27-top-label {
+        padding: 7px 12px;
+        font-size: 9px;
+    }
+
+    .wa-ny27-year-text {
+        margin-top: 23px;
+        font-size: 18px;
+    }
+
+    .wa-ny27-year-text strong {
+        font-size: 67px;
+    }
+
+    .wa-ny27-visual-message {
+        margin-top: 14px;
+        font-size: 18px;
+    }
+
+    .wa-ny27-visual-description {
+        margin-top: 12px;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .wa-ny27-visual-footer {
+        margin-top: 20px;
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .wa-ny27-offer {
+        padding: 27px 23px 25px;
+    }
+
+    .wa-ny27-offer-label {
+        padding: 7px 13px;
+        font-size: 9px;
+    }
+
+    .wa-ny27-discount {
+        margin: 15px 0 0;
+    }
+
+    .wa-ny27-discount > strong {
+        font-size: 100px;
+        letter-spacing: -7px;
+    }
+
+    .wa-ny27-discount > div span {
+        font-size: 42px;
+    }
+
+    .wa-ny27-discount > div small {
+        font-size: 21px;
+    }
+
+    .wa-ny27-divider {
+        margin: 15px auto;
+    }
+
+    .wa-ny27-offer h2 {
+        font-size: 19px;
+    }
+
+    .wa-ny27-offer-description {
+        margin: 12px auto 17px;
+        font-size: 12px;
+    }
+
+    .wa-ny27-expiry {
+        padding: 12px 8px;
+    }
+
+    .wa-ny27-expiry strong {
+        font-size: 17px;
+    }
+
+    .wa-ny27-cta {
+        margin-top: 16px;
+        /* padding: 14px; */
+        font-size: 12px;
+    }
+
+    .wa-ny27-bottom-text {
+        margin-top: 12px;
+        font-size: 12px;
+    }
+}
+
+/* Small Mobile */
+
+@media (max-width: 360px) {
+
+    .wa-ny27-visual {
+        min-height: 250px;
+    }
+
+    .wa-ny27-year-text strong {
+        font-size: 58px;
+    }
+
+    .wa-ny27-visual-message {
+        font-size: 16px;
+    }
+
+    .wa-ny27-discount > strong {
+        font-size: 85px;
+    }
+
+    .wa-ny27-offer h2 {
+        font-size: 17px;
+    }
+
+    .wa-ny27-expiry strong {
+        font-size: 15px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wa-ny27-overlay,
+    .wa-ny27-modal,
+    .wa-ny27-close,
+    .wa-ny27-cta,
+    .wa-ny27-cta span {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+    </style>
+
+</head>
+<body>
+    
+    <!-- World Academy | New Year 2027 Offer Popup -->
+    <!-- New Year 2027 Promotional Popup -->
+    <div id="waNy27Popup" class="wa-ny27-overlay" aria-hidden="true">
+
+        <div class="wa-ny27-modal">
+
+            <!-- Close Button -->
+            <button
+                type="button"
+                id="waNy27Close"
+                class="wa-ny27-close"
+                aria-label="Close popup"
+            >
+                &times;
+            </button>
+
+            <!-- Left: New Year Background -->
+            <div class="wa-ny27-visual">
+
+                <div class="wa-ny27-visual-content">
+
+                    <span class="wa-ny27-top-label">
+                        ✦ NEW YEAR SPECIAL OFFER ✦
+                    </span>
+
+                    <div class="wa-ny27-year-text">
+                        Welcome to
+                        <strong>2027</strong>
+                    </div>
+
+                    <div class="wa-ny27-visual-message">
+                        Start Your New Year
+                        <span>With New Goals!</span>
+                    </div>
+
+                    <p class="wa-ny27-visual-description">
+                        Invest in your future with internationally
+                        recognised professional qualifications.
+                    </p>
+
+                    <div class="wa-ny27-visual-footer">
+                        LEARN <span>·</span> DEVELOP <span>·</span> ACHIEVE
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Right: Offer Details -->
+            <div class="wa-ny27-offer">
+
+                <div class="wa-ny27-offer-inner">
+
+                    <span class="wa-ny27-offer-label">
+                        SPECIAL NEW YEAR DISCOUNT
+                    </span>
+
+                    <div class="wa-ny27-discount">
+                        <strong>40</strong>
+                        <div>
+                            <span>%</span>
+                            <small>OFF</small>
+                        </div>
+                    </div>
+
+                    <div class="wa-ny27-divider"></div>
+
+                    <h2>
+                        ALL PGD & DIPLOMA
+                        <span>PROGRAMMES</span>
+                    </h2>
+
+                    <p class="wa-ny27-offer-description">
+                        Make 2027 the year you invest in your
+                        professional growth and career development.
+                    </p>
+
+                    <div class="wa-ny27-expiry">
+
+                        <span class="wa-ny27-expiry-label">
+                            OFFER VALID UNTIL
+                        </span>
+
+                        <strong>25 JANUARY 2027</strong>
+
+                    </div>
+
+                    <a href="/courses" class="wa-ny27-cta">
+                        EXPLORE PROGRAMMES
+                        <span>&rarr;</span>
+                    </a>
+
+                    <p class="wa-ny27-bottom-text">
+                        Your future starts with one decision.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+    const popup = document.getElementById("waNy27Popup");
+    const closeBtn = document.getElementById("waNy27Close");
+    const modal = popup?.querySelector(".wa-ny27-modal");
+
+    if (!popup || !closeBtn || !modal) return;
+
+    let popupTimer;
+
+    function openPopup() {
+
+        popup.classList.add("wa-ny27-active");
+
+        popup.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+    function closePopup() {
+
+        popup.classList.remove("wa-ny27-active");
+
+        popup.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+    }
+
+    // Show popup after 1.2 seconds on every page load
+    popupTimer = setTimeout(openPopup, 1200);
+
+    // Close button
+    closeBtn.addEventListener("click", closePopup);
+
+    // Close when clicking outside the modal
+    popup.addEventListener("click", function (event) {
+
+        if (event.target === popup) {
+            closePopup();
+        }
+
+    });
+
+    // Close with Escape key
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            popup.classList.contains("wa-ny27-active")
+        ) {
+            closePopup();
+        }
+
+    });
+
+});
+    </script>
+</body>
+</html>
